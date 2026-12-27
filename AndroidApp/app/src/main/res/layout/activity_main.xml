@@ -11,6 +11,7 @@
     <!-- Banner ad slot. Hidden when ads are disabled. -->
     <FrameLayout
         android:id="@+id/adSlotTop"
+        android:layoutDirection="ltr"
         android:layout_width="match_parent"
         android:layout_height="90dp"
         app:layout_constraintTop_toTopOf="parent" />

@@ -80,7 +80,8 @@ dependencies {
 
     implementation 'androidx.activity:activity:1.9.3'
     implementation 'com.google.android.gms:play-services-cast-framework:22.0.0'
-    implementation 'com.startapp:inapp-sdk:6.0.0'
+    // 6.0.0 fails to load every ad, test ads included.
+    implementation 'com.startapp:inapp-sdk:5.5.2'
 
     androidTestImplementation 'androidx.test.ext:junit:1.2.1'
     androidTestImplementation 'androidx.test:runner:1.6.2'

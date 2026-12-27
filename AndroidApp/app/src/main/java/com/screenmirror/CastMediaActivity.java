@@ -197,6 +197,7 @@ public class CastMediaActivity extends AppCompatActivity {
         client = newSession == null ? null : newSession.getRemoteMediaClient();
         if (client != null) client.registerCallback(mediaCallback);
         if (newSession == null) {
+            io.execute(this::closeServer);
             getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         } else {
             getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -248,10 +249,8 @@ public class CastMediaActivity extends AppCompatActivity {
         InetAddress tv = session.getCastDevice().getInetAddress();
         io.execute(() -> {
             try {
-                if (server == null) server = new MediaServer(getContentResolver());
-                String base = server.baseUrl(tv);
-                if (base == null) throw new IOException("No local network address");
-                String url = base + server.add(uri);
+                if (server == null) server = new MediaServer(getContentResolver(), tv);
+                String url = server.share(uri);
                 main.post(() -> load(uri, url));
             } catch (IOException e) {
                 Log.w(TAG, "Could not serve " + uri, e);
@@ -281,6 +280,12 @@ public class CastMediaActivity extends AppCompatActivity {
                 });
     }
 
+    /** Runs on the io thread, which owns the server. */
+    private void closeServer() {
+        if (server != null) server.close();
+        server = null;
+    }
+
     private void showCastError() {
         if (!isDestroyed()) Toast.makeText(this, R.string.cast_media_error, Toast.LENGTH_LONG).show();
     }
@@ -298,9 +303,7 @@ public class CastMediaActivity extends AppCompatActivity {
             castContext.getSessionManager().endCurrentSession(true);
         }
         if (client != null) client.unregisterCallback(mediaCallback);
-        io.execute(() -> {
-            if (server != null) server.close();
-        });
+        io.execute(this::closeServer);
         io.shutdown();
         super.onDestroy();
     }

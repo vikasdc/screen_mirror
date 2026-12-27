@@ -23,6 +23,9 @@ import com.startapp.sdk.adsbase.StartAppAd;
 import com.startapp.sdk.adsbase.StartAppSDK;
 import com.startapp.sdk.adsbase.adlisteners.AdEventListener;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /** All Start.io calls. Nothing here reaches the SDK before the user makes a consent choice. */
 final class Ads {
 
@@ -30,7 +33,9 @@ final class Ads {
     private static final long INTERSTITIAL_GAP_MS = 10 * 60 * 1000L;
 
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
+    private static final List<Runnable> waiting = new ArrayList<>();
     private static boolean started;
+    private static boolean ready;
     private static StartAppAd interstitial;
     private static boolean interstitialPending;
     private static long lastInterstitialAt = -INTERSTITIAL_GAP_MS;
@@ -45,13 +50,25 @@ final class Ads {
         return isEnabled() && new AppPreferences(context).hasAdConsentChoice();
     }
 
-    private static void start(Context context) {
+    private static void whenReady(Context context, Runnable action) {
+        if (ready) {
+            action.run();
+            return;
+        }
+        waiting.add(action);
         if (started) return;
         started = true;
         Context app = context.getApplicationContext();
-        StartAppSDK.setTestAdsEnabled(BuildConfig.TEST_ADS);
-        StartAppSDK.initParams(app, BuildConfig.STARTIO_APP_ID).init();
+        // Set before start-up so the SDK's first request already respects it.
         applyConsent(app);
+        StartAppSDK.setTestAdsEnabled(BuildConfig.TEST_ADS);
+        StartAppSDK.initParams(app, BuildConfig.STARTIO_APP_ID)
+                .setCallback(() -> MAIN.post(() -> {
+                    ready = true;
+                    for (Runnable queued : waiting) queued.run();
+                    waiting.clear();
+                }))
+                .init();
     }
 
     private static void applyConsent(Context app) {
@@ -83,15 +100,14 @@ final class Ads {
 
     private static void choose(Activity activity, AlertDialog dialog, boolean granted, Runnable onChoice) {
         new AppPreferences(activity).setAdConsent(granted);
-        if (started) applyConsent(activity.getApplicationContext());
+        if (ready) applyConsent(activity.getApplicationContext());
         dialog.dismiss();
         onChoice.run();
     }
 
     static void loadBanner(Activity activity, FrameLayout slot) {
         if (!canRequest(activity)) return;
-        start(activity);
-        new BannerRequest(activity.getApplicationContext())
+        whenReady(activity, () -> new BannerRequest(activity.getApplicationContext())
                 .setAdFormat(BannerFormat.BANNER)
                 .load((creator, error) -> MAIN.post(() -> {
                     if (creator == null || activity.isDestroyed()) return;
@@ -101,14 +117,15 @@ final class Ads {
                             FrameLayout.LayoutParams.WRAP_CONTENT,
                             FrameLayout.LayoutParams.WRAP_CONTENT,
                             Gravity.CENTER));
-                }));
+                })));
     }
 
     static void preloadInterstitial(Context context) {
         if (!canRequest(context)) return;
-        start(context);
-        if (interstitial == null) {
-            interstitial = new StartAppAd(context.getApplicationContext());
+        Context app = context.getApplicationContext();
+        whenReady(app, () -> {
+            if (interstitial != null) return;
+            interstitial = new StartAppAd(app);
             interstitial.loadAd(new AdEventListener() {
                 @Override
                 public void onReceiveAd(@NonNull Ad ad) {}
@@ -119,7 +136,7 @@ final class Ads {
                     interstitial = null;
                 }
             });
-        }
+        });
     }
 
     /** Queues one full-screen ad for the return to the home screen after a cast has ended. */

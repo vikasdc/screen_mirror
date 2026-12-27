@@ -3,6 +3,7 @@ package com.screenmirror;
 import android.content.ContentResolver;
 import android.content.res.AssetFileDescriptor;
 import android.net.Uri;
+import android.os.SystemClock;
 import android.util.Log;
 
 import java.io.BufferedInputStream;
@@ -24,57 +25,59 @@ import java.net.SocketException;
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 import java.util.Collections;
-import java.util.List;
 import java.util.Locale;
-import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.SynchronousQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Minimal HTTP server that lets a Cast device on the same Wi-Fi fetch the files
- * the user picked. Every URL carries a random token, so other devices on the
- * network can't guess it.
+ * the user picked. It lives for one cast session, answers only that device, and
+ * gives every file its own unguessable path.
  */
 final class MediaServer implements Closeable {
 
     private static final String TAG = "MediaServer";
     private static final int MAX_HEADER_BYTES = 16 * 1024;
-    private static final int SOCKET_TIMEOUT_MS = 30_000;
+    private static final int HEADER_DEADLINE_MS = 10_000;
+    private static final int MAX_CONNECTIONS = 8;
 
     private final ContentResolver resolver;
     private final ServerSocket server;
-    private final ExecutorService pool = Executors.newCachedThreadPool();
-    private final List<Uri> items = new CopyOnWriteArrayList<>();
-    private final String token;
+    private final InetAddress castDevice;
+    private final Thread acceptThread = new Thread(this::acceptLoop, TAG);
+    private final ExecutorService pool = new ThreadPoolExecutor(0, MAX_CONNECTIONS,
+            10, TimeUnit.SECONDS, new SynchronousQueue<>());
+    private final Set<Socket> open = ConcurrentHashMap.newKeySet();
+    private final Map<String, Uri> items = new ConcurrentHashMap<>();
 
     private Uri cachedPhotoUri;
     private byte[] cachedPhoto;
 
-    MediaServer(ContentResolver resolver) throws IOException {
+    /** Blocking. Fails when the phone has no local network address. */
+    MediaServer(ContentResolver resolver, InetAddress castDevice) throws IOException {
         this.resolver = resolver;
+        this.castDevice = castDevice;
+        InetAddress local = localAddressFor(castDevice);
+        if (local == null) throw new IOException("No local network address");
+        server = new ServerSocket(0, MAX_CONNECTIONS, local);
+        acceptThread.start();
+    }
+
+    /** Replaces whatever was shared before and returns the new file's URL. */
+    String share(Uri uri) {
         byte[] random = new byte[16];
         new SecureRandom().nextBytes(random);
-        StringBuilder hex = new StringBuilder();
-        for (byte b : random) hex.append(String.format(Locale.ROOT, "%02x", b));
-        token = hex.toString();
-        server = new ServerSocket(0);
-        pool.execute(this::acceptLoop);
-    }
-
-    /** Returns the path under which the item is served. */
-    String add(Uri uri) {
-        int index = items.indexOf(uri);
-        if (index < 0) {
-            items.add(uri);
-            index = items.indexOf(uri);
-        }
-        return "/" + token + "/" + index;
-    }
-
-    /** Blocking. Returns null when the phone has no local network address. */
-    String baseUrl(InetAddress castDevice) {
-        InetAddress local = localAddressFor(castDevice);
-        return local == null ? null : "http://" + local.getHostAddress() + ":" + server.getLocalPort();
+        StringBuilder path = new StringBuilder("/");
+        for (byte b : random) path.append(String.format(Locale.ROOT, "%02x", b));
+        items.clear();
+        items.put(path.toString(), uri);
+        return "http://" + server.getInetAddress().getHostAddress() + ":" + server.getLocalPort() + path;
     }
 
     private static InetAddress localAddressFor(InetAddress target) {
@@ -103,20 +106,42 @@ final class MediaServer implements Closeable {
 
     private void acceptLoop() {
         while (!server.isClosed()) {
+            Socket socket;
             try {
-                Socket socket = server.accept();
-                pool.execute(() -> serve(socket));
-            } catch (Exception e) {
+                socket = server.accept();
+            } catch (IOException e) {
                 if (!server.isClosed()) Log.w(TAG, "Accept failed", e);
+                continue;
+            }
+            open.add(socket);
+            try {
+                if (!isCastDevice(socket)) throw new RejectedExecutionException("Not the cast device");
+                pool.execute(() -> serve(socket));
+            } catch (RejectedExecutionException e) {
+                Log.d(TAG, "Connection refused: " + e.getMessage());
+                closeQuietly(socket);
             }
         }
     }
 
+    private boolean isCastDevice(Socket socket) {
+        // The URL is IPv4, so an IPv6 device address can't be compared with the caller's.
+        return !(castDevice instanceof Inet4Address) || castDevice.equals(socket.getInetAddress());
+    }
+
+    private void closeQuietly(Socket socket) {
+        open.remove(socket);
+        try {
+            socket.close();
+        } catch (IOException e) {
+            Log.d(TAG, "Close failed: " + e.getMessage());
+        }
+    }
+
     private void serve(Socket socket) {
-        try (Socket s = socket) {
-            s.setSoTimeout(SOCKET_TIMEOUT_MS);
-            OutputStream out = new BufferedOutputStream(s.getOutputStream(), 64 * 1024);
-            String[] lines = readHeader(new BufferedInputStream(s.getInputStream())).split("\r\n");
+        try {
+            OutputStream out = new BufferedOutputStream(socket.getOutputStream(), 64 * 1024);
+            String[] lines = readHeader(socket).split("\r\n");
             String[] request = lines[0].split(" ");
             if (request.length < 2) return;
             String range = null;
@@ -130,13 +155,21 @@ final class MediaServer implements Closeable {
             Log.d(TAG, "Connection closed: " + e.getMessage());
         } catch (RuntimeException e) {
             Log.w(TAG, "Could not serve request", e);
+        } finally {
+            closeQuietly(socket);
         }
     }
 
-    private static String readHeader(InputStream in) throws IOException {
+    private static String readHeader(Socket socket) throws IOException {
+        InputStream in = new BufferedInputStream(socket.getInputStream());
+        long deadline = SystemClock.elapsedRealtime() + HEADER_DEADLINE_MS;
         StringBuilder header = new StringBuilder();
-        int c;
-        while ((c = in.read()) != -1) {
+        while (true) {
+            long left = deadline - SystemClock.elapsedRealtime();
+            if (left <= 0) throw new IOException("Header took too long");
+            socket.setSoTimeout((int) left);
+            int c = in.read();
+            if (c == -1) break;
             header.append((char) c);
             if (c == '\n' && header.length() >= 4
                     && header.substring(header.length() - 4).equals("\r\n\r\n")) break;
@@ -146,7 +179,7 @@ final class MediaServer implements Closeable {
     }
 
     private void respond(OutputStream out, String method, String path, String range) throws IOException {
-        Uri uri = find(path);
+        Uri uri = items.get(path);
         if (uri == null) {
             writeHead(out, "404 Not Found", null, 0, null);
             return;
@@ -175,17 +208,6 @@ final class MediaServer implements Closeable {
                 if (length < 0) length = in.getChannel().size() - file.getStartOffset();
                 send(out, head, range, type == null ? "video/mp4" : type, length, in);
             }
-        }
-    }
-
-    private Uri find(String path) {
-        String prefix = "/" + token + "/";
-        if (!path.startsWith(prefix)) return null;
-        try {
-            int index = Integer.parseInt(path.substring(prefix.length()));
-            return index >= 0 && index < items.size() ? items.get(index) : null;
-        } catch (NumberFormatException e) {
-            return null;
         }
     }
 
@@ -269,6 +291,8 @@ final class MediaServer implements Closeable {
         } catch (IOException e) {
             Log.w(TAG, "Close failed", e);
         }
+        items.clear();
         pool.shutdownNow();
+        for (Socket socket : open) closeQuietly(socket);
     }
 }

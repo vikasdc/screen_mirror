@@ -53,18 +53,19 @@ Once your developer site is live and `/app-ads.txt` returns the AdMob line:
    - AdMob console → Apps → Aircast → "Check for updates" button on the app-ads.txt verification card
    - Verification usually completes within a few minutes once Play has synced
 
-## What's in the file
+## Switching to Start.io (version 1.6)
 
-`app-ads.txt` contains exactly one line:
+The app uses Start.io from version 1.6. Deploy this folder on the day 1.6 goes live, not
+before, because the privacy policy describes 1.6.
 
-```
-google.com, pub-3814847756285692, DIRECT, f08c47fec0942fa0
-```
+1. In the Start.io portal, open the app and copy its app-ads.txt lines.
+2. Paste them into `app-ads.txt`, one per line. Remove the `google.com` line once the
+   last version with AdMob is no longer in use.
+3. Deploy, then check `https://getaircast.netlify.app/app-ads.txt` shows the new lines.
 
-If you ever onboard another ad network (e.g. Meta Audience Network, Unity Ads), each one adds their own line. Spec: https://iabtechlab.com/wp-content/uploads/2019/03/app-ads.txt-v1.0-final-.pdf
+The AdMob steps above are kept only for history.
 
 ## Keeping it in sync
 
-Whenever you change the privacy policy, edit `aircast/privacy.html` here AND redeploy. If you're using GitHub Pages, that's just a `git push`. If Netlify/Cloudflare, drag the updated folder again.
-
-The canonical privacy policy text also lives at `docs/legal/privacy-policy.md` in the Aircast repo. When changes are made there, copy them across to this static file.
+`aircast/privacy.html` is the only current privacy policy. When it changes, copy it over
+`privacy_policy.html` in the repo root and redeploy. `docs/legal/privacy-policy.md` is outdated.
