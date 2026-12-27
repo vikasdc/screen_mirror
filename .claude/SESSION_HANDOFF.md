@@ -10,21 +10,13 @@ If two machines edit this in the same session, last-write-wins on push. That's f
 
 These are tasks that were active when the last session ended. Treat each as a TodoWrite seed.
 
-- **AdMob banner integration is fully wired in code. All IDs are production.**
-  - `play-services-ads:23.5.0` added, `MobileAds.initialize` called in `AircastApp.onCreate`, adaptive banner inflated into `adSlotTop` in `MainActivity.loadBannerAd()`.
-  - Production App ID: `ca-app-pub-3814847756285692~3539815988`.
-  - Production Banner Ad Unit ID ("Aircast Home Banner"): `ca-app-pub-3814847756285692/7158811030`.
-  - Debug builds use Google's TEST IDs (safe to ship, never real ads).
-  - Developer site live at `https://getaircast.netlify.app`. `/app-ads.txt` returns the correct AdMob line.
-  
-  What's still needed:
-  - ~~Update Play Console developer website to `https://getaircast.netlify.app`.~~ **DONE 2026-05-14.**
-  - ~~Update Play Console privacy policy URL to `https://getaircast.netlify.app/aircast/privacy.html`.~~ **DONE 2026-05-14.**
-  1. **Build the signed AAB.** Android Studio, Build, Generate Signed Bundle. Output goes to `AndroidApp/app/release/app-release.aab`. (User started this; resumes here next session if it didn't complete.)
-  2. **Upload AAB to Play Console** as versionCode 14 / versionName 1.5.
-  3. **Wait 24 to 48 hours** for Play to push the developer-website URL change to Google's app-ads.txt crawler.
-  4. **Trigger AdMob "Check for updates"** on the app-ads.txt verification card. Verification completes within minutes once Play has synced.
-- **Production AAB upload pending.** `AndroidApp/app/build.gradle` has uncommitted bump to versionCode 14 / versionName 1.5 (was 13 / 1.4). The bump is intentional — Play Console rejected versionCode 13 on previous upload as duplicate. Next session: confirm the signed AAB at `AndroidApp/app/release/app-release.aab` was rebuilt with the bumped version PLUS the new AdMob SDK PLUS the language fix, then upload to Play Console.
+- **Version 1.6 (versionCode 18) is on branch `feat/casting-startio`, not merged or uploaded.** Photo and video casting to Chromecast, AdMob replaced by Start.io, ad consent screen, target SDK 36, new privacy policy and listing. What's left:
+  1. The Start.io account holder signs up at portal.start.io, adds Aircast, and sends the App ID and the app-ads.txt lines.
+  2. Put the App ID in the release `STARTIO_APP_ID` in `AndroidApp/app/build.gradle`. While it's empty, the release build has no ads and no consent screen.
+  3. Paste the app-ads.txt lines into `developer-site/app-ads.txt`.
+  4. Cast a photo and a video to a real Chromecast. This can't be tested on the emulator.
+  5. Build the signed AAB (needs `keystore.properties` and the keystore), then upload it.
+  6. With the release: paste `docs/aso/2026-12-27-aircast-listing-v1.6.md`, update Data safety, redeploy `developer-site/`.
 - **Language picker bug fix is shipped in code but not verified on-device.** `LanguagePicker.applyLocale()` + `WalkthroughActivity.bindCastPage()` + `walk_cast_step2` string with `%1$s` placeholder all in place. Confirmed builds clean. NOT YET verified on a real Pixel 8 install via adb (phone biometric blocked it last attempt). When picking this up: install the v1.5 build, force-pick a non-English locale from the in-app picker, confirm the cast walkthrough page reflects the change without an app restart.
 - ~~`play_store_assets_v2/versions/v8/`, `v9/`, `v10/` all untracked.~~ RESOLVED 2026-05-14: v10 committed as the only Play Store asset version. v1–v9 and the pre-`versions/` flat layout deleted. `play_store_assets_v2/package.json` moved inside v10 so v10 is self-contained. `versions/v10/feature/feature_graphic.png` is the 1024×500 feature graphic.
 - **`aircast_tutorial_landscape_final.mp4` (5.7MB, 36s, 1080p)** is the upload-ready Play Store promo video. Voiceover by Edge TTS Guy Neural, background music is Bensound "Creative Minds" (CC-BY — requires attribution somewhere if Google enforces). Replace `bg_music.mp3` with a CC0 track if attribution is a concern, then re-run `python gen_landscape_final.py`.
@@ -36,6 +28,9 @@ Patterns and decisions that any future session needs to honor:
 - **Per-screen voice clips, not one long MP3.** The promo video voiceover uses ffmpeg `adelay` to place each phrase at the exact second its scene starts. Editing the script means editing the `SCENES` list in `gen_landscape_final.py` then re-running. Don't go back to a single continuous MP3 — that's how the speech got out of sync with visuals in earlier attempts.
 - **Brand SVG sizing.** Source SVGs from simple-icons / Wikimedia often have broken viewBoxes (Samsung's content was transformed outside its 64×64 frame). When a logo renders tiny in a pill, fix the SOURCE SVG rather than CSS-scaling on top of it. Standard pattern: rewrite with viewBox 240×60 (or proportional aspect) and either a single recognizable text mark or the brand's iconic shape.
 - **Playwright video recording quirk.** At 1920×1080 the page renders slower than real-time. The recorded WebM ends up longer than the wall-clock `waitForTimeout`. Post-process with `setpts=PTS*<actual/intended>` + `fps=30` to normalize. `record_landscape.js` clears `video_raw/` before each run — DO NOT remove that step. Without it the script grabs whichever filename comes last alphabetically (which is usually the WRONG one).
+- **Stay on Start.io SDK 5.5.2.** With 6.0.0 every ad request failed on the emulator with an empty error, test ads included. The same code loads all formats on 5.5.2. Retest with test ads before upgrading.
+- **Stay on play-services-cast-framework 22.0.0** until compileSdk is 37. Newer versions pull a mediarouter beta that needs it.
+- **Casting runs only while the cast screen is open.** This avoids a foreground service and its Play declaration.
 - **Aggressive .gitignore allowlist.** New top-level directories are silently ignored. To add a new tracked dir, append `!/<dir>/` and `!/<dir>/**` to .gitignore BEFORE the inner blacklist (lines 19–56).
 - **Keystore lives outside the repo.** `I:/Other computers/My Mac/Documents/aircast-release-key.jks`. Alias is `aircast-key` (not `aircast-release-key` despite the filename). `keystore.properties` is gitignored; copy from `keystore.properties.example` and fill in passwords locally — passwords are NOT stored anywhere in this repo or in memory files.
 
@@ -47,11 +42,17 @@ Non-obvious gotchas:
 - **macOS path differences.** The keystore is on a Google Drive "Other computers" mount, accessible as `I:\Other computers\My Mac\Documents\` on Windows. On the Mac the same file is local at `~/Documents/aircast-release-key.jks`. `keystore.properties` will need different `storeFile=` paths per machine — but since `keystore.properties` is gitignored, that's already handled: each machine has its own copy with the right path.
 - **FFmpeg comes from imageio-ffmpeg.** Windows path: `C:/Users/dulgu/AppData/Local/Programs/Python/Python311/Lib/site-packages/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v7.1.exe`. On macOS it'll be a `ffmpeg-osx-arm64-*` binary at the equivalent site-packages path. The `gen_*_final.py` scripts hardcode the Windows path — when running on the Mac, override the `FFMPEG` variable at the top of the script.
 - **`handoff/` directory predates this multi-machine workflow.** It was a one-time Claude-account handoff bundle from May 2026. The hard preferences, project facts, and ASO context in `handoff/HANDOFF.md` are still authoritative — don't delete that file. SESSION_HANDOFF.md (this file) supplements it for ongoing session-to-session continuity.
-- **Play Store "Contains ads" flag.** Console has it ON. Code has NO AdMob. Pre-launch report will flag this. Fix either by untoggling in Console OR integrating AdMob — open question, not yet decided.
+- **Play Store "Contains ads" flag.** Keep it ON. Version 1.6 shows Start.io ads.
 
 ## Log
 
 Append-only daily notes. Newest at the top. Each entry: `## YYYY-MM-DD (machine)` then a few bullets of what was actually done. Useful for "wait, what did I do last Tuesday" recall.
+
+## 2026-12-27 (windows desktop, casting and Start.io)
+
+- Added photo and video casting (`CastMediaActivity`, `MediaServer`, `Photos`) and replaced AdMob with Start.io (`Ads`).
+- Hardened `MediaServer`: one per cast session, answers only the connected TV, new random path per file, 8 connections at most. Seven on-device tests in `MediaServerTest` pass.
+- Rewrote the privacy policy, site text and store listing. The old ones claimed screen capture, Apple TV support and mirroring to any TV, none of which the app does.
 
 ## 2026-05-14 (windows desktop, fifth pass, Play Console updated)
 
