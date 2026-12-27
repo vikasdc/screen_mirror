@@ -62,7 +62,7 @@ android {
 
             // App ID from portal.start.io. While empty, the release build shows
             // no ads and never starts the ads SDK.
-            buildConfigField "String", "STARTIO_APP_ID", "\"\""
+            buildConfigField "String", "STARTIO_APP_ID", "\"211277303\""
             buildConfigField "boolean", "TEST_ADS", "false"
         }
     }
