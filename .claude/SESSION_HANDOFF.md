@@ -11,8 +11,8 @@ If two machines edit this in the same session, last-write-wins on push. That's f
 These are tasks that were active when the last session ended. Treat each as a TodoWrite seed.
 
 - **Version 1.6 (versionCode 18) is on branch `feat/casting-startio`, not merged or uploaded.** Photo and video casting to Chromecast, AdMob replaced by Start.io, ad consent screen, target SDK 36, new privacy policy and listing. What's left:
-  1. The Start.io account holder signs up at portal.start.io, adds Aircast, and sends the App ID and the app-ads.txt lines.
-  2. Put the App ID in the release `STARTIO_APP_ID` in `AndroidApp/app/build.gradle`. While it's empty, the release build has no ads and no consent screen.
+  1. DONE 2026-12-27: Start.io App ID 211277303 is in the release build. Test ads load with it.
+  2. Get the app-ads.txt lines from the Start.io portal. The section wasn't visible there on 2026-12-27. It doesn't block the upload.
   3. Paste the app-ads.txt lines into `developer-site/app-ads.txt`.
   4. Cast a photo and a video to a real Chromecast. This can't be tested on the emulator.
   5. Build the signed AAB (needs `keystore.properties` and the keystore), then upload it.
