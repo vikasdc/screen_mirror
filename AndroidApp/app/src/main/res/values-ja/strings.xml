@@ -68,4 +68,26 @@
     <string name="home_search_subtitle">近くのディスプレイを検索して接続</string>
     <string name="home_wifi_hint">テレビとスマホが同じ Wi-Fi に\n接続されていることを確認してください。</string>
     <string name="toast_cast_settings_unavailable">システムメニューで Cast 設定を開いてください。</string>
+
+    <!-- Casting, ads and consent -->
+    <string name="cast_media_button">写真と動画をキャスト</string>
+    <string name="cast_media_title">写真と動画</string>
+    <string name="cast_media_choose">写真や動画を選ぶ</string>
+    <string name="cast_media_connect">Chromecast に接続</string>
+    <string name="cast_media_status_idle">同じ Wi-Fi 上の Chromecast と Google Cast 搭載テレビで使えます。</string>
+    <string name="cast_media_status_connected">%1$s にキャスト中です。この画面を開いたままにしてください。</string>
+    <string name="cast_media_position">%1$d / %2$d</string>
+    <string name="cast_media_previous">前へ</string>
+    <string name="cast_media_next">次へ</string>
+    <string name="cast_media_play_pause">再生 / 一時停止</string>
+    <string name="cast_media_stop">キャストを停止</string>
+    <string name="cast_media_back">戻る</string>
+    <string name="cast_media_error">テレビでこのファイルを再生できませんでした。</string>
+    <string name="cast_media_unavailable">このスマートフォンでは Google Cast を利用できません。</string>
+    <string name="ad_choices">広告の設定</string>
+    <string name="consent_title">Aircast は広告により無料で使えます</string>
+    <string name="consent_body">Aircast は Start.io の広告を表示します。同意すると、Start.io とそのパートナーが広告 ID、IP アドレス、端末情報を使い、パーソナライズされた広告を表示します。拒否しても広告は表示されますが、パーソナライズはされません。ホーム画面の「広告の設定」からいつでも変更できます。</string>
+    <string name="consent_accept">同意する</string>
+    <string name="consent_decline">拒否する</string>
+    <string name="consent_policy">プライバシーポリシー</string>
 </resources>

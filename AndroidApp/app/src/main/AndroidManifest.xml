@@ -1,11 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <!-- Required for Play Store Advertising ID (Android 13+) -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+    <!-- Start.io asks for this to restart its own jobs after a reboot. -->
+    <uses-permission
+        android:name="android.permission.RECEIVE_BOOT_COMPLETED"
+        tools:node="remove" />
+
+    <!-- Start.io adds a query that lets it list every installed app. Aircast
+         doesn't need that, so only the Cast SDK's own query is kept. -->
+    <queries tools:node="replace">
+        <package android:name="com.google.android.gms.policy_cast_dynamite" />
+    </queries>
 
     <application
         android:name=".AircastApp"
@@ -17,13 +28,18 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
-        <!-- AdMob App ID. Value is injected by manifestPlaceholders in
-             app/build.gradle: TEST id for debug, PRODUCTION id for release.
-             Missing this meta-data causes the Mobile Ads SDK to crash on
-             initialize() with a SecurityException at runtime. -->
         <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="${admobAppId}" />
+            android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
+            android:value="com.screenmirror.CastOptionsProvider" />
+
+        <!-- Removed so the ads SDK starts only after the consent choice (see Ads). -->
+        <provider
+            android:name="com.startapp.sdk.adsbase.StartAppInitProvider"
+            android:authorities="${applicationId}.startappinitprovider"
+            tools:node="remove" />
+        <receiver
+            android:name="com.startapp.sdk.adsbase.remoteconfig.BootCompleteListener"
+            tools:node="remove" />
 
         <activity
             android:name=".MainActivity"
@@ -36,6 +52,11 @@
 
         <activity
             android:name=".WalkthroughActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".CastMediaActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
             android:exported="false" />
 
         <!-- AppCompat per-app language storage on Android 7-12. Auto-stores

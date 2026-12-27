@@ -68,4 +68,26 @@
     <string name="home_search_subtitle">扫描并连接附近的屏幕</string>
     <string name="home_wifi_hint">请确认电视和手机\n连接在同一 Wi-Fi 网络。</string>
     <string name="toast_cast_settings_unavailable">请在系统菜单中打开 Cast 设置。</string>
+
+    <!-- Casting, ads and consent -->
+    <string name="cast_media_button">投放照片和视频</string>
+    <string name="cast_media_title">照片和视频</string>
+    <string name="cast_media_choose">选择照片或视频</string>
+    <string name="cast_media_connect">连接到 Chromecast</string>
+    <string name="cast_media_status_idle">适用于同一 Wi-Fi 下的 Chromecast 和内置 Google Cast 的电视。</string>
+    <string name="cast_media_status_connected">正在投放到 %1$s。请保持此屏幕打开。</string>
+    <string name="cast_media_position">%1$d / %2$d</string>
+    <string name="cast_media_previous">上一个</string>
+    <string name="cast_media_next">下一个</string>
+    <string name="cast_media_play_pause">播放 / 暂停</string>
+    <string name="cast_media_stop">停止投放</string>
+    <string name="cast_media_back">返回</string>
+    <string name="cast_media_error">电视无法播放此文件。</string>
+    <string name="cast_media_unavailable">此手机无法使用 Google Cast。</string>
+    <string name="ad_choices">广告选项</string>
+    <string name="consent_title">广告让 Aircast 保持免费</string>
+    <string name="consent_body">Aircast 会展示 Start.io 的广告。如果您接受，Start.io 及其合作伙伴会使用您的广告 ID、IP 地址和设备信息向您展示个性化广告。如果您拒绝，仍会看到广告，但不会是个性化广告。您可以随时在主屏幕的“广告选项”中更改。</string>
+    <string name="consent_accept">接受</string>
+    <string name="consent_decline">拒绝</string>
+    <string name="consent_policy">隐私政策</string>
 </resources>

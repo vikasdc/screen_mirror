@@ -68,4 +68,26 @@
     <string name="home_search_subtitle">ابحث عن الشاشات القريبة واتصل بها</string>
     <string name="home_wifi_hint">تأكد من أن التلفاز والهاتف\nمتصلان بنفس شبكة Wi-Fi.</string>
     <string name="toast_cast_settings_unavailable">افتح إعدادات Cast من قائمة النظام.</string>
+
+    <!-- Casting, ads and consent -->
+    <string name="cast_media_button">بث الصور والفيديوهات</string>
+    <string name="cast_media_title">الصور والفيديوهات</string>
+    <string name="cast_media_choose">اختر صورًا أو فيديوهات</string>
+    <string name="cast_media_connect">الاتصال بجهاز Chromecast</string>
+    <string name="cast_media_status_idle">يعمل مع Chromecast وأجهزة التلفزيون المزودة بميزة Google Cast على شبكة Wi-Fi نفسها.</string>
+    <string name="cast_media_status_connected">جارٍ البث إلى %1$s. أبقِ هذه الشاشة مفتوحة.</string>
+    <string name="cast_media_position">%1$d / %2$d</string>
+    <string name="cast_media_previous">السابق</string>
+    <string name="cast_media_next">التالي</string>
+    <string name="cast_media_play_pause">تشغيل / إيقاف مؤقت</string>
+    <string name="cast_media_stop">إيقاف البث</string>
+    <string name="cast_media_back">رجوع</string>
+    <string name="cast_media_error">تعذّر على التلفزيون تشغيل هذا الملف.</string>
+    <string name="cast_media_unavailable">ميزة Google Cast غير متاحة على هذا الهاتف.</string>
+    <string name="ad_choices">خيارات الإعلانات</string>
+    <string name="consent_title">الإعلانات تُبقي Aircast مجانيًا</string>
+    <string name="consent_body">يعرض Aircast إعلانات من Start.io. إذا وافقت، يستخدم Start.io وشركاؤه معرّف الإعلانات وعنوان IP وبيانات الجهاز لعرض إعلانات مخصّصة لك. إذا رفضت، ستظل ترى إعلانات لكنها لن تكون مخصّصة. يمكنك تغيير ذلك في أي وقت من خيارات الإعلانات على الشاشة الرئيسية.</string>
+    <string name="consent_accept">موافق</string>
+    <string name="consent_decline">رفض</string>
+    <string name="consent_policy">سياسة الخصوصية</string>
 </resources>

@@ -68,4 +68,26 @@
     <string name="home_search_subtitle">Recherchez et connectez-vous aux écrans proches</string>
     <string name="home_wifi_hint">Vérifiez que la TV et le téléphone sont\nsur le même réseau Wi-Fi.</string>
     <string name="toast_cast_settings_unavailable">Ouvrez les paramètres Cast dans le menu système.</string>
+
+    <!-- Casting, ads and consent -->
+    <string name="cast_media_button">Caster des photos et vidéos</string>
+    <string name="cast_media_title">Photos et vidéos</string>
+    <string name="cast_media_choose">Choisir des photos ou vidéos</string>
+    <string name="cast_media_connect">Se connecter à un Chromecast</string>
+    <string name="cast_media_status_idle">Fonctionne avec Chromecast et les TV avec Google Cast intégré, sur le même Wi-Fi.</string>
+    <string name="cast_media_status_connected">Diffusion sur %1$s. Gardez cet écran ouvert.</string>
+    <string name="cast_media_position">%1$d / %2$d</string>
+    <string name="cast_media_previous">Précédent</string>
+    <string name="cast_media_next">Suivant</string>
+    <string name="cast_media_play_pause">Lecture / pause</string>
+    <string name="cast_media_stop">Arrêter la diffusion</string>
+    <string name="cast_media_back">Retour</string>
+    <string name="cast_media_error">Votre TV n\'a pas pu lire ce fichier.</string>
+    <string name="cast_media_unavailable">Google Cast n\'est pas disponible sur ce téléphone.</string>
+    <string name="ad_choices">Choix publicitaires</string>
+    <string name="consent_title">Les pubs gardent Aircast gratuit</string>
+    <string name="consent_body">Aircast affiche des publicités de Start.io. Si vous acceptez, Start.io et ses partenaires utilisent votre identifiant publicitaire, votre adresse IP et des informations sur l\'appareil pour afficher des publicités personnalisées. Si vous refusez, vous verrez toujours des publicités, mais elles ne seront pas personnalisées. Vous pouvez changer d\'avis à tout moment dans Choix publicitaires, sur l\'écran d\'accueil.</string>
+    <string name="consent_accept">Accepter</string>
+    <string name="consent_decline">Refuser</string>
+    <string name="consent_policy">Politique de confidentialité</string>
 </resources>

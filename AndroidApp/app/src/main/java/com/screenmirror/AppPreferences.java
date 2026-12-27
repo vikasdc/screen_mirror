@@ -19,6 +19,9 @@ public class AppPreferences {
     private static final String KEY_THEME = "theme_mode";
     private static final String KEY_WALKTHROUGH_DONE = "walkthrough_done";
 
+    private static final String KEY_AD_CONSENT = "ad_consent";
+    private static final String KEY_AD_CONSENT_TIME = "ad_consent_time";
+
     public static final int THEME_SYSTEM = 0;
     public static final int THEME_LIGHT = 1;
     public static final int THEME_DARK = 2;
@@ -62,5 +65,24 @@ public class AppPreferences {
 
     public void setWalkthroughDone(boolean done) {
         prefs.edit().putBoolean(KEY_WALKTHROUGH_DONE, done).apply();
+    }
+
+    public boolean hasAdConsentChoice() {
+        return prefs.contains(KEY_AD_CONSENT);
+    }
+
+    public boolean isAdConsentGranted() {
+        return prefs.getBoolean(KEY_AD_CONSENT, false);
+    }
+
+    public long getAdConsentTime() {
+        return prefs.getLong(KEY_AD_CONSENT_TIME, 0);
+    }
+
+    public void setAdConsent(boolean granted) {
+        prefs.edit()
+                .putBoolean(KEY_AD_CONSENT, granted)
+                .putLong(KEY_AD_CONSENT_TIME, System.currentTimeMillis())
+                .apply();
     }
 }

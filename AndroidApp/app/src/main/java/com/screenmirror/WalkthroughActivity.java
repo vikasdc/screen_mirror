@@ -87,6 +87,7 @@ public class WalkthroughActivity extends AppCompatActivity {
         AppPreferences.applyThemeMode(prefs.getThemeMode());
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_walkthrough);
+        Insets.apply(this);
 
         pager = findViewById(R.id.walkPager);
         dotsHost = findViewById(R.id.walkDots);

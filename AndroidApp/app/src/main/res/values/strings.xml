@@ -79,4 +79,25 @@
     <string name="home_wifi_hint">Ensure your TV and mobile device are connected\nto the same Wi-Fi network.</string>
     <string name="toast_cast_settings_unavailable">Please open Cast settings in your System Menu.</string>
 
+    <!-- Casting, ads and consent -->
+    <string name="cast_media_button">Cast photos and videos</string>
+    <string name="cast_media_title">Photos and videos</string>
+    <string name="cast_media_choose">Choose photos or videos</string>
+    <string name="cast_media_connect">Connect to a Chromecast</string>
+    <string name="cast_media_status_idle">Works with Chromecast and TVs with Google Cast built in, on the same Wi-Fi.</string>
+    <string name="cast_media_status_connected">Casting to %1$s. Keep this screen open.</string>
+    <string name="cast_media_position">%1$d / %2$d</string>
+    <string name="cast_media_previous">Previous</string>
+    <string name="cast_media_next">Next</string>
+    <string name="cast_media_play_pause">Play / pause</string>
+    <string name="cast_media_stop">Stop casting</string>
+    <string name="cast_media_back">Back</string>
+    <string name="cast_media_error">Your TV couldn\'t play this file.</string>
+    <string name="cast_media_unavailable">Google Cast isn\'t available on this phone.</string>
+    <string name="ad_choices">Ad choices</string>
+    <string name="consent_title">Ads keep Aircast free to use</string>
+    <string name="consent_body">Aircast shows ads from Start.io. If you accept, Start.io and its partners use your advertising ID, IP address and device details to show you personalised ads. If you decline, you\'ll still see ads, but they won\'t be personalised. You can change this any time under Ad choices on the home screen.</string>
+    <string name="consent_accept">Accept</string>
+    <string name="consent_decline">Decline</string>
+    <string name="consent_policy">Privacy policy</string>
 </resources>

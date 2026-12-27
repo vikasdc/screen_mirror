@@ -68,4 +68,26 @@
     <string name="home_search_subtitle">Сканируйте и подключайтесь к ближайшим экранам</string>
     <string name="home_wifi_hint">Убедитесь, что ТВ и телефон\nподключены к одной сети Wi-Fi.</string>
     <string name="toast_cast_settings_unavailable">Откройте настройки Cast в системном меню.</string>
+
+    <!-- Casting, ads and consent -->
+    <string name="cast_media_button">Транслировать фото и видео</string>
+    <string name="cast_media_title">Фото и видео</string>
+    <string name="cast_media_choose">Выбрать фото или видео</string>
+    <string name="cast_media_connect">Подключиться к Chromecast</string>
+    <string name="cast_media_status_idle">Работает с Chromecast и телевизорами со встроенным Google Cast в той же сети Wi-Fi.</string>
+    <string name="cast_media_status_connected">Трансляция на %1$s. Не закрывайте этот экран.</string>
+    <string name="cast_media_position">%1$d / %2$d</string>
+    <string name="cast_media_previous">Назад</string>
+    <string name="cast_media_next">Далее</string>
+    <string name="cast_media_play_pause">Пуск / пауза</string>
+    <string name="cast_media_stop">Остановить трансляцию</string>
+    <string name="cast_media_back">Вернуться</string>
+    <string name="cast_media_error">Телевизор не смог воспроизвести этот файл.</string>
+    <string name="cast_media_unavailable">Google Cast недоступен на этом телефоне.</string>
+    <string name="ad_choices">Настройки рекламы</string>
+    <string name="consent_title">Благодаря рекламе Aircast бесплатный</string>
+    <string name="consent_body">Aircast показывает рекламу Start.io. Если вы согласитесь, Start.io и партнёры будут использовать ваш рекламный идентификатор, IP-адрес и данные об устройстве для показа персонализированной рекламы. Если откажетесь, реклама останется, но не будет персонализированной. Это можно изменить в любое время в разделе «Настройки рекламы» на главном экране.</string>
+    <string name="consent_accept">Принять</string>
+    <string name="consent_decline">Отклонить</string>
+    <string name="consent_policy">Политика конфиденциальности</string>
 </resources>

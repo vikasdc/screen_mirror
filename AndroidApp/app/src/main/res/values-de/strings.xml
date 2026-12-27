@@ -68,4 +68,26 @@
     <string name="home_search_subtitle">Bildschirme in der Nähe suchen und verbinden</string>
     <string name="home_wifi_hint">Stelle sicher, dass TV und Handy\nim selben WLAN sind.</string>
     <string name="toast_cast_settings_unavailable">Öffne die Cast-Einstellungen im Systemmenü.</string>
+
+    <!-- Casting, ads and consent -->
+    <string name="cast_media_button">Fotos und Videos streamen</string>
+    <string name="cast_media_title">Fotos und Videos</string>
+    <string name="cast_media_choose">Fotos oder Videos auswählen</string>
+    <string name="cast_media_connect">Mit Chromecast verbinden</string>
+    <string name="cast_media_status_idle">Funktioniert mit Chromecast und Fernsehern mit integriertem Google Cast im selben WLAN.</string>
+    <string name="cast_media_status_connected">Wird auf %1$s gestreamt. Lass diesen Bildschirm geöffnet.</string>
+    <string name="cast_media_position">%1$d / %2$d</string>
+    <string name="cast_media_previous">Zurück</string>
+    <string name="cast_media_next">Weiter</string>
+    <string name="cast_media_play_pause">Wiedergabe / Pause</string>
+    <string name="cast_media_stop">Streamen beenden</string>
+    <string name="cast_media_back">Zurück</string>
+    <string name="cast_media_error">Dein Fernseher konnte diese Datei nicht abspielen.</string>
+    <string name="cast_media_unavailable">Google Cast ist auf diesem Handy nicht verfügbar.</string>
+    <string name="ad_choices">Werbeeinstellungen</string>
+    <string name="consent_title">Werbung hält Aircast kostenlos</string>
+    <string name="consent_body">Aircast zeigt Werbung von Start.io. Wenn du zustimmst, nutzen Start.io und seine Partner deine Werbe-ID, IP-Adresse und Gerätedaten, um dir personalisierte Werbung zu zeigen. Wenn du ablehnst, siehst du weiterhin Werbung, aber keine personalisierte. Du kannst das jederzeit auf dem Startbildschirm unter Werbeeinstellungen ändern.</string>
+    <string name="consent_accept">Akzeptieren</string>
+    <string name="consent_decline">Ablehnen</string>
+    <string name="consent_policy">Datenschutzerklärung</string>
 </resources>

@@ -8,7 +8,7 @@
     android:background="@color/slate_bg"
     tools:context=".MainActivity">
 
-    <!-- Top Space for Future Google Ads (90dp) -->
+    <!-- Banner ad slot. Hidden when ads are disabled. -->
     <FrameLayout
         android:id="@+id/adSlotTop"
         android:layout_width="match_parent"
@@ -92,15 +92,21 @@
 
     </LinearLayout>
 
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@+id/themeSwitchRow"
+        app:layout_constraintBottom_toBottomOf="parent">
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingLeft="24dp"
         android:paddingRight="24dp"
-        android:gravity="center_horizontal"
-        app:layout_constraintTop_toBottomOf="@+id/themeSwitchRow"
-        app:layout_constraintBottom_toTopOf="@+id/adSlotBottom">
+        android:paddingBottom="16dp"
+        android:gravity="center">
 
         <!-- Animated phone-TV-cast hero. Replaces the previous logo and Aircast
              wordmark. Concentric Wi-Fi rings ripple outward from a central hub,
@@ -177,6 +183,17 @@
                     android:textColor="@color/dim_text"
                     android:textSize="13sp"
                     android:layout_marginTop="8dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCastMedia"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/cast_media_button"
+                    android:textColor="@color/emerald_accent"
+                    android:textSize="16sp"
+                    app:strokeColor="@color/emerald_accent" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -251,13 +268,19 @@
             app:rippleColor="@color/emerald_ripple"
             app:strokeWidth="0dp" />
 
-    </LinearLayout>
+        <TextView
+            android:id="@+id/adChoicesRow"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:text="@string/ad_choices"
+            android:textColor="@color/dim_text"
+            android:textSize="13sp" />
 
-    <!-- Bottom Space for Future Google Ads (90dp) -->
-    <FrameLayout
-        android:id="@+id/adSlotBottom"
-        android:layout_width="match_parent"
-        android:layout_height="90dp"
-        app:layout_constraintBottom_toBottomOf="parent" />
+    </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

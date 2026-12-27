@@ -68,4 +68,26 @@
     <string name="home_search_subtitle">Yakındaki ekranları tara ve bağlan</string>
     <string name="home_wifi_hint">TV\'nin ve telefonun aynı Wi-Fi ağına\nbağlı olduğundan emin ol.</string>
     <string name="toast_cast_settings_unavailable">Lütfen sistem menüsünden Cast ayarlarını aç.</string>
+
+    <!-- Casting, ads and consent -->
+    <string name="cast_media_button">Fotoğraf ve video yayınla</string>
+    <string name="cast_media_title">Fotoğraflar ve videolar</string>
+    <string name="cast_media_choose">Fotoğraf veya video seç</string>
+    <string name="cast_media_connect">Chromecast\'e bağlan</string>
+    <string name="cast_media_status_idle">Aynı Wi-Fi ağındaki Chromecast ve yerleşik Google Cast özellikli TV\'lerle çalışır.</string>
+    <string name="cast_media_status_connected">%1$s cihazına yayınlanıyor. Bu ekranı açık tutun.</string>
+    <string name="cast_media_position">%1$d / %2$d</string>
+    <string name="cast_media_previous">Önceki</string>
+    <string name="cast_media_next">Sonraki</string>
+    <string name="cast_media_play_pause">Oynat / duraklat</string>
+    <string name="cast_media_stop">Yayını durdur</string>
+    <string name="cast_media_back">Geri</string>
+    <string name="cast_media_error">TV\'niz bu dosyayı oynatamadı.</string>
+    <string name="cast_media_unavailable">Google Cast bu telefonda kullanılamıyor.</string>
+    <string name="ad_choices">Reklam tercihleri</string>
+    <string name="consent_title">Reklamlar Aircast\'i ücretsiz tutar</string>
+    <string name="consent_body">Aircast, Start.io reklamları gösterir. Kabul ederseniz Start.io ve iş ortakları size kişiselleştirilmiş reklamlar göstermek için reklam kimliğinizi, IP adresinizi ve cihaz bilgilerinizi kullanır. Reddederseniz yine reklam görürsünüz ama kişiselleştirilmiş olmaz. Bunu ana ekrandaki Reklam tercihleri bölümünden istediğiniz zaman değiştirebilirsiniz.</string>
+    <string name="consent_accept">Kabul et</string>
+    <string name="consent_decline">Reddet</string>
+    <string name="consent_policy">Gizlilik politikası</string>
 </resources>

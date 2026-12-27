@@ -68,4 +68,26 @@
     <string name="home_search_subtitle">Quét và kết nối tới màn hình gần đó</string>
     <string name="home_wifi_hint">Đảm bảo TV và điện thoại của bạn\nđang ở cùng mạng Wi-Fi.</string>
     <string name="toast_cast_settings_unavailable">Vui lòng mở cài đặt Cast trong menu hệ thống.</string>
+
+    <!-- Casting, ads and consent -->
+    <string name="cast_media_button">Truyền ảnh và video</string>
+    <string name="cast_media_title">Ảnh và video</string>
+    <string name="cast_media_choose">Chọn ảnh hoặc video</string>
+    <string name="cast_media_connect">Kết nối với Chromecast</string>
+    <string name="cast_media_status_idle">Hoạt động với Chromecast và TV tích hợp Google Cast trên cùng mạng Wi-Fi.</string>
+    <string name="cast_media_status_connected">Đang truyền đến %1$s. Hãy giữ màn hình này mở.</string>
+    <string name="cast_media_position">%1$d / %2$d</string>
+    <string name="cast_media_previous">Trước</string>
+    <string name="cast_media_next">Tiếp</string>
+    <string name="cast_media_play_pause">Phát / tạm dừng</string>
+    <string name="cast_media_stop">Dừng truyền</string>
+    <string name="cast_media_back">Quay lại</string>
+    <string name="cast_media_error">TV của bạn không phát được tệp này.</string>
+    <string name="cast_media_unavailable">Google Cast không khả dụng trên điện thoại này.</string>
+    <string name="ad_choices">Lựa chọn quảng cáo</string>
+    <string name="consent_title">Quảng cáo giúp Aircast miễn phí</string>
+    <string name="consent_body">Aircast hiển thị quảng cáo từ Start.io. Nếu bạn chấp nhận, Start.io và đối tác sẽ dùng ID quảng cáo, địa chỉ IP và thông tin thiết bị của bạn để hiển thị quảng cáo được cá nhân hóa. Nếu bạn từ chối, bạn vẫn thấy quảng cáo nhưng không được cá nhân hóa. Bạn có thể thay đổi bất cứ lúc nào trong Lựa chọn quảng cáo ở màn hình chính.</string>
+    <string name="consent_accept">Chấp nhận</string>
+    <string name="consent_decline">Từ chối</string>
+    <string name="consent_policy">Chính sách quyền riêng tư</string>
 </resources>

@@ -68,4 +68,26 @@
     <string name="home_search_subtitle">Pindai dan sambungkan ke layar terdekat</string>
     <string name="home_wifi_hint">Pastikan TV dan ponsel terhubung\nke jaringan Wi-Fi yang sama.</string>
     <string name="toast_cast_settings_unavailable">Buka pengaturan Cast di menu sistem.</string>
+
+    <!-- Casting, ads and consent -->
+    <string name="cast_media_button">Transmisikan foto dan video</string>
+    <string name="cast_media_title">Foto dan video</string>
+    <string name="cast_media_choose">Pilih foto atau video</string>
+    <string name="cast_media_connect">Hubungkan ke Chromecast</string>
+    <string name="cast_media_status_idle">Berfungsi dengan Chromecast dan TV dengan Google Cast bawaan, di Wi-Fi yang sama.</string>
+    <string name="cast_media_status_connected">Mentransmisikan ke %1$s. Biarkan layar ini terbuka.</string>
+    <string name="cast_media_position">%1$d / %2$d</string>
+    <string name="cast_media_previous">Sebelumnya</string>
+    <string name="cast_media_next">Berikutnya</string>
+    <string name="cast_media_play_pause">Putar / jeda</string>
+    <string name="cast_media_stop">Hentikan transmisi</string>
+    <string name="cast_media_back">Kembali</string>
+    <string name="cast_media_error">TV Anda tidak bisa memutar file ini.</string>
+    <string name="cast_media_unavailable">Google Cast tidak tersedia di ponsel ini.</string>
+    <string name="ad_choices">Pilihan iklan</string>
+    <string name="consent_title">Iklan membuat Aircast tetap gratis</string>
+    <string name="consent_body">Aircast menampilkan iklan dari Start.io. Jika Anda menerima, Start.io dan mitranya memakai ID iklan, alamat IP, dan detail perangkat Anda untuk menampilkan iklan yang dipersonalisasi. Jika Anda menolak, iklan tetap muncul, tetapi tidak dipersonalisasi. Anda bisa mengubahnya kapan saja di Pilihan iklan pada layar utama.</string>
+    <string name="consent_accept">Terima</string>
+    <string name="consent_decline">Tolak</string>
+    <string name="consent_policy">Kebijakan privasi</string>
 </resources>

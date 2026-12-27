@@ -68,4 +68,26 @@
     <string name="home_search_subtitle">Escanea y conéctate a pantallas cercanas</string>
     <string name="home_wifi_hint">Asegúrate de que el TV y el móvil estén\nen la misma red Wi-Fi.</string>
     <string name="toast_cast_settings_unavailable">Abre los ajustes de Cast en el menú del sistema.</string>
+
+    <!-- Casting, ads and consent -->
+    <string name="cast_media_button">Enviar fotos y videos</string>
+    <string name="cast_media_title">Fotos y videos</string>
+    <string name="cast_media_choose">Elegir fotos o videos</string>
+    <string name="cast_media_connect">Conectar a un Chromecast</string>
+    <string name="cast_media_status_idle">Funciona con Chromecast y televisores con Google Cast integrado, en la misma red Wi-Fi.</string>
+    <string name="cast_media_status_connected">Enviando a %1$s. Mantén esta pantalla abierta.</string>
+    <string name="cast_media_position">%1$d / %2$d</string>
+    <string name="cast_media_previous">Anterior</string>
+    <string name="cast_media_next">Siguiente</string>
+    <string name="cast_media_play_pause">Reproducir / pausar</string>
+    <string name="cast_media_stop">Dejar de enviar</string>
+    <string name="cast_media_back">Atrás</string>
+    <string name="cast_media_error">Tu TV no pudo reproducir este archivo.</string>
+    <string name="cast_media_unavailable">Google Cast no está disponible en este teléfono.</string>
+    <string name="ad_choices">Opciones de anuncios</string>
+    <string name="consent_title">Los anuncios permiten que Aircast sea gratis</string>
+    <string name="consent_body">Aircast muestra anuncios de Start.io. Si aceptas, Start.io y sus socios usan tu ID de publicidad, tu dirección IP y datos del dispositivo para mostrarte anuncios personalizados. Si rechazas, seguirás viendo anuncios, pero no serán personalizados. Puedes cambiarlo cuando quieras en Opciones de anuncios, en la pantalla de inicio.</string>
+    <string name="consent_accept">Aceptar</string>
+    <string name="consent_decline">Rechazar</string>
+    <string name="consent_policy">Política de privacidad</string>
 </resources>
