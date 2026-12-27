@@ -49,7 +49,8 @@ final class MediaServer implements Closeable {
 
     private final ContentResolver resolver;
     private final ServerSocket server;
-    private final InetAddress castDevice;
+    /** The only address served. Null until a caller proves it has the URL. */
+    private InetAddress peer;
     private final Thread acceptThread = new Thread(this::acceptLoop, TAG);
     private final ExecutorService pool = new ThreadPoolExecutor(0, MAX_CONNECTIONS,
             10, TimeUnit.SECONDS, new SynchronousQueue<>());
@@ -62,7 +63,9 @@ final class MediaServer implements Closeable {
     /** Blocking. Fails when the phone has no local network address. */
     MediaServer(ContentResolver resolver, InetAddress castDevice) throws IOException {
         this.resolver = resolver;
-        this.castDevice = castDevice;
+        // The URL is IPv4, so an IPv6 device address can't be compared with the caller's.
+        // The first caller to present a valid path is then taken to be the TV.
+        if (castDevice instanceof Inet4Address) peer = castDevice;
         InetAddress local = localAddressFor(castDevice);
         if (local == null) throw new IOException("No local network address");
         server = new ServerSocket(0, MAX_CONNECTIONS, local);
@@ -115,7 +118,7 @@ final class MediaServer implements Closeable {
             }
             open.add(socket);
             try {
-                if (!isCastDevice(socket)) throw new RejectedExecutionException("Not the cast device");
+                if (!isAllowed(socket.getInetAddress(), false)) throw new RejectedExecutionException("Not the cast device");
                 pool.execute(() -> serve(socket));
             } catch (RejectedExecutionException e) {
                 Log.d(TAG, "Connection refused: " + e.getMessage());
@@ -124,9 +127,9 @@ final class MediaServer implements Closeable {
         }
     }
 
-    private boolean isCastDevice(Socket socket) {
-        // The URL is IPv4, so an IPv6 device address can't be compared with the caller's.
-        return !(castDevice instanceof Inet4Address) || castDevice.equals(socket.getInetAddress());
+    private synchronized boolean isAllowed(InetAddress caller, boolean hasValidPath) {
+        if (peer == null && hasValidPath) peer = caller;
+        return peer == null || peer.equals(caller);
     }
 
     private void closeQuietly(Socket socket) {
@@ -144,6 +147,7 @@ final class MediaServer implements Closeable {
             String[] lines = readHeader(socket).split("\r\n");
             String[] request = lines[0].split(" ");
             if (request.length < 2) return;
+            if (!isAllowed(socket.getInetAddress(), items.containsKey(request[1]))) return;
             String range = null;
             for (String line : lines) {
                 if (line.regionMatches(true, 0, "Range:", 0, 6)) range = line.substring(6).trim();

@@ -64,6 +64,8 @@ final class Ads {
         StartAppSDK.setTestAdsEnabled(BuildConfig.TEST_ADS);
         StartAppSDK.initParams(app, BuildConfig.STARTIO_APP_ID)
                 .setCallback(() -> MAIN.post(() -> {
+                    // Again, in case the choice changed during start-up.
+                    applyConsent(app);
                     ready = true;
                     for (Runnable queued : waiting) queued.run();
                     waiting.clear();
@@ -100,7 +102,7 @@ final class Ads {
 
     private static void choose(Activity activity, AlertDialog dialog, boolean granted, Runnable onChoice) {
         new AppPreferences(activity).setAdConsent(granted);
-        if (ready) applyConsent(activity.getApplicationContext());
+        if (started) applyConsent(activity.getApplicationContext());
         dialog.dismiss();
         onChoice.run();
     }
